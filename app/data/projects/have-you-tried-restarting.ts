@@ -54,7 +54,7 @@ export const haveYouTriedRestartingDefinition = {
       "Have You Tried Restarting? is a first-person simulation of working on an IT help desk. You start your shift in a small Perth support office, and companies reach out with the kinds of problems a real help desk sees every day. It is a display of the stack I build with, and it is also a real simulation of the job.",
     media: {
       kind: "video",
-      src: `${assetPath}/demonstration.mp4?v=1`,
+      src: `${assetPath}/demonstration.mp4?v=2`,
       poster: `${assetPath}/thumbnail.webp`,
       label: "Have You Tried Restarting? trailer",
       duration: "41 second trailer",
