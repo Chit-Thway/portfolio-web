@@ -15,6 +15,9 @@ export const portfolio = {
   person: {
     name: "CHIT THWAY",
     initials: "CT",
+    // Used by the page title and share tags. Matches the hero heading; redraw
+    // public/portfolio-social-card.jpg when it changes.
+    title: "Software Engineer, Quality Assurance & Troubleshooting",
     heading:
       "Computer Science Graduate | Application Support | Technical Support | QA & Web Support",
     location: "Perth, Western Australia",

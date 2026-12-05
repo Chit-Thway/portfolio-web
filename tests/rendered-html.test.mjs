@@ -38,7 +38,7 @@ test("server-renders the completed portfolio", async () => {
   const head = html.slice(0, headEnd);
   assert.match(
     html,
-    /<title>CHIT THWAY \| Application Support, QA &amp; Web Support<\/title>/,
+    /<title>CHIT THWAY \| Software Engineer, Quality Assurance &amp; Troubleshooting<\/title>/,
   );
   assert.match(
     head,
@@ -50,8 +50,12 @@ test("server-renders the completed portfolio", async () => {
   );
   assert.match(
     head,
-    /<meta property="og:image" content="https:\/\/chitthwayportfolio\.com\/portfolio-social-card\.jpg"\/?>/,
+    /<meta property="og:image" content="https:\/\/chitthwayportfolio\.com\/portfolio-social-card\.jpg\?v=2"\/?>/,
   );
+  // Link previews must describe the same role as the hero.
+  for (const tag of ["og:title", "twitter:title"]) {
+    assert.match(head, new RegExp(`"${tag}" content="CHIT THWAY \\| Software Engineer, Quality Assurance &amp; Troubleshooting"`));
+  }
   assert.match(head, /<link rel="icon" href="\/favicon\.png" type="image\/png"\/?>/);
   assert.match(head, /<meta property="og:image:type" content="image\/jpeg"\/?>/);
   assert.match(head, /<meta property="og:image:width" content="1200"\/?>/);
@@ -231,7 +235,7 @@ test("groups selected projects, QA case studies and achievements into separate s
   assert.ok(html.indexOf("Windows Support Diagnostic Toolkit") < html.indexOf("Storage Insights &amp; Guided Cleanup"));
   assert.match(html, /<details[^>]*class=["'][^"']*projectExpansion[^"']*["'][^>]*>/);
 
-  assert.match(html, /Six selected projects showing how I build, investigate and support software\./);
+  assert.match(html, /Selected projects showing how I build, investigate and support software\./);
   assert.match(html, /id=["']qa["']/);
   assert.match(html, /id=["']qa-title["']/);
   assert.match(html, /QA work/);

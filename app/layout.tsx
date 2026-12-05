@@ -1,9 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { portfolio } from "./data/portfolio";
 import { VisitorBeacon } from "./components/VisitorBeacon";
 import "./globals.css";
 
 const siteUrl = new URL("https://chitthwayportfolio.com");
+const { name, title } = portfolio.person;
+const pageTitle = `${name} | ${title}`;
+const pageDescription = `${title}. Computer Science graduate in Perth, Western Australia.`;
+// Bump the version when the card changes so link previews fetch it again.
+const socialImage = "/portfolio-social-card.jpg?v=2";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,15 +23,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: "CHIT THWAY | Application Support, QA & Web Support",
-  description:
-    "Portfolio of CHIT THWAY, a Perth-based Computer Science graduate focused on application support, technical support, QA and web support.",
+  title: pageTitle,
+  description: pageDescription,
   keywords: [
     "CHIT THWAY",
-    "Application Support",
-    "Technical Support",
+    "Software Engineer",
+    "Quality Assurance",
     "QA Testing",
-    "Web Support",
+    "Troubleshooting",
     "Computer Science Graduate",
     "Perth",
   ],
@@ -35,26 +40,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    title: "CHIT THWAY | Support-minded. Curious by default.",
-    description:
-      "Application support, technical support, QA and web support portfolio based in Perth, Western Australia.",
+    title: pageTitle,
+    description: pageDescription,
     siteName: "CHIT THWAY — Portfolio",
     images: [
       {
-        url: "/portfolio-social-card.jpg",
+        url: socialImage,
         width: 1200,
         height: 627,
         type: "image/jpeg",
-        alt: "CHIT THWAY — support-minded, curious by default",
+        alt: pageTitle,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CHIT THWAY | Support-minded. Curious by default.",
-    description:
-      "Application support, technical support, QA and web support portfolio based in Perth, Western Australia.",
-    images: ["/portfolio-social-card.jpg"],
+    title: pageTitle,
+    description: pageDescription,
+    images: [socialImage],
   },
   robots: { index: true, follow: true },
   icons: {
