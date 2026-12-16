@@ -8,6 +8,7 @@ import {
   FaEnvelope,
   FaGithub,
   FaLinkedinIn,
+  FaNetworkWired,
 } from "react-icons/fa6";
 import {
   SiCloudflare,
@@ -17,6 +18,8 @@ import {
   SiPostgresql,
   SiPython,
   SiJira,
+  SiNextdotjs,
+  SiSquare,
   SiWordpress,
   SiReact,
   SiSupabase,
@@ -67,6 +70,9 @@ const homeToolDetails: Record<
   jira: { name: "Jira", icon: SiJira },
   workflows: { name: "Workflows", icon: FaDiagramProject },
   slas: { name: "SLAs", icon: FaClock },
+  nextjs: { name: "Next.js", icon: SiNextdotjs },
+  square: { name: "Square", icon: SiSquare },
+  network: { name: "Networking", icon: FaNetworkWired },
 };
 
 const featuredProjects = portfolio.projects

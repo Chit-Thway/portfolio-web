@@ -264,6 +264,9 @@ test("groups selected projects, QA case studies and achievements into separate s
   assert.match(achievementsSectionHtml, /two-week hackathon with a \$40,000\+ event prize pool/);
   assert.doesNotMatch(projectsSectionHtml, /href="\/projects\/ervei\/"/);
   assert.doesNotMatch(qaSectionHtml, /href="\/projects\/ervei\/"/);
+  assert.match(achievementsSectionHtml, /href="\/projects\/yorokobi-kitchen\/"/);
+  assert.ok(achievementsSectionHtml.indexOf("/projects/ervei/") < achievementsSectionHtml.indexOf("/projects/yorokobi-kitchen/"));
+  assert.doesNotMatch(projectsSectionHtml, /href="\/projects\/yorokobi-kitchen\/"/);
 
   for (const slug of [
     "have-you-tried-restarting",
@@ -276,6 +279,16 @@ test("groups selected projects, QA case studies and achievements into separate s
     assert.match(projectsSectionHtml, new RegExp(`href=["']/projects/${slug}/["']`));
     assert.doesNotMatch(qaSectionHtml, new RegExp(`href=["']/projects/${slug}/["']`));
   }
+});
+
+test("renders the Yorokobi Kitchen case study with ordering screens and demo link", async () => {
+  const response = await render("/projects/yorokobi-kitchen");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Yorokobi Kitchen ordering screens, slide 1 of 3/);
+  assert.match(html, /href="\/projects\/yorokobi-kitchen\/yorokobi-ordering-screens\.pdf" download/);
+  assert.match(html, /href="https:\/\/yorokobi-kitchen-demo\.vercel\.app"/);
+  assert.doesNotMatch(html, /sakura-qr-ordering/);
 });
 
 test("renders the ERVEI video, pitch and standard case study in order", async () => {

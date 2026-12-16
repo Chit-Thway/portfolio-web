@@ -12,7 +12,7 @@ export const erveiDefinition = {
   project: {
     id: "ervei",
     number: "09",
-    title: "ERVEI: GreenSpark 40k Hackathon WINNER",
+    title: "ERVEI: GreenSpark $40K Hackathon WINNER",
     category: "Hackathon achievement",
     status: "Challenge 3 winner",
     summary:

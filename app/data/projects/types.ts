@@ -22,7 +22,10 @@ export type HomeProjectTool =
   | "git"
   | "jira"
   | "workflows"
-  | "slas";
+  | "slas"
+  | "nextjs"
+  | "square"
+  | "network";
 
 export type HomeProjectSectionId = "projects" | "qa" | "achievements";
 
@@ -99,7 +102,13 @@ export type ProjectStackIcon =
   | "javascript"
   | "testing"
   | "health"
-  | "backup";
+  | "backup"
+  | "nextjs"
+  | "square"
+  | "vercel"
+  | "tailwind"
+  | "network"
+  | "printer";
 
 export type ProjectStack = {
   subtitle: string;

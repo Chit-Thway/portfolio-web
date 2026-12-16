@@ -11,7 +11,7 @@ export const homepageProjectSections = [
     id: "achievements",
     eyebrow: "Awards & recognition",
     title: "Achievements",
-    description: "Recognition for work built with teams to solve real-world problems.",
+    description: "Recognition and real-client work built to solve real-world problems.",
   },
   {
     id: "qa",

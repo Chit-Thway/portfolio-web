@@ -8,6 +8,7 @@ import { conciseDigitalWorkDefinition } from "./concise-digital-work";
 import { jobTrackerQaPortfolioDefinition } from "./jobtracker-qa-portfolio";
 import { erveiDefinition } from "./ervei";
 import { haveYouTriedRestartingDefinition } from "./have-you-tried-restarting";
+import { yorokobiKitchenDefinition } from "./yorokobi-kitchen";
 import type { Project, ProjectCaseStudy, ProjectDefinition } from "./types";
 
 export const projectDefinitions = [
@@ -21,6 +22,7 @@ export const projectDefinitions = [
   jobTrackerQaPortfolioDefinition,
   erveiDefinition,
   haveYouTriedRestartingDefinition,
+  yorokobiKitchenDefinition,
 ] satisfies readonly ProjectDefinition[];
 
 export const projects: Project[] = projectDefinitions.map(({ project }) => project);

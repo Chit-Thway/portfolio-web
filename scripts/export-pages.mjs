@@ -24,6 +24,7 @@ const projectSlugs = [
   "jobtracker-qa-portfolio",
   "ervei",
   "have-you-tried-restarting",
+  "yorokobi-kitchen",
 ];
 const routes = [
   "/",

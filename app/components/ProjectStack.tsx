@@ -5,6 +5,8 @@ import {
   FaDatabase,
   FaEnvelope,
   FaHeartPulse,
+  FaNetworkWired,
+  FaPrint,
   FaShieldHalved,
   FaVial,
 } from "react-icons/fa6";
@@ -17,14 +19,18 @@ import {
   SiJavascript,
   SiJson,
   SiLua,
+  SiNextdotjs,
   SiPostgresql,
   SiPytest,
   SiPython,
   SiRobloxstudio,
+  SiSquare,
   SiSupabase,
+  SiTailwindcss,
   SiReact,
   SiThreedotjs,
   SiTypescript,
+  SiVercel,
   SiVite,
 } from "react-icons/si";
 import {
@@ -69,6 +75,12 @@ const stackIcons: Record<ProjectStackIcon, IconType> = {
   testing: FaVial,
   health: FaHeartPulse,
   backup: FaClockRotateLeft,
+  nextjs: SiNextdotjs,
+  square: SiSquare,
+  vercel: SiVercel,
+  tailwind: SiTailwindcss,
+  network: FaNetworkWired,
+  printer: FaPrint,
 };
 
 const stackIconColors: Record<ProjectStackIcon, string> = {
@@ -102,6 +114,12 @@ const stackIconColors: Record<ProjectStackIcon, string> = {
   testing: "#5eead4",
   health: "#ff7b8f",
   backup: "#b4c4c9",
+  nextjs: "var(--paper)",
+  square: "#006aff",
+  vercel: "var(--paper)",
+  tailwind: "#38bdf8",
+  network: "#22c55e",
+  printer: "#f59e0b",
 };
 
 export function ProjectStack({ projectTitle, stack }: { projectTitle: string; stack: ProjectStackData }) {
