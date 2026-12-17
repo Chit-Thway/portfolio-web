@@ -2,7 +2,7 @@ import type { ProjectDefinition } from "./types";
 
 const assetPath = "/projects/yorokobi-kitchen";
 const orderingScreens = Array.from(
-  { length: 4 },
+  { length: 3 },
   (_, index) => `${assetPath}/slide-${index + 1}.webp`,
 );
 
@@ -62,8 +62,8 @@ export const yorokobiKitchenDefinition = {
     media: {
       kind: "slides",
       slides: orderingScreens,
-      socialImage: `${assetPath}/slide-1.png`,
       downloadHref: `${assetPath}/yorokobi-ordering-screens.pdf`,
+      socialImage: `${assetPath}/slide-1.png`,
       label: "Yorokobi Kitchen ordering screens",
     },
     actions: [

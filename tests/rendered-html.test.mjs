@@ -285,7 +285,7 @@ test("renders the Yorokobi Kitchen case study with ordering screens and demo lin
   const response = await render("/projects/yorokobi-kitchen");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Yorokobi Kitchen ordering screens, slide 1 of 4/);
+  assert.match(html, /Yorokobi Kitchen ordering screens, slide 1 of 3/);
   assert.match(html, /href="\/projects\/yorokobi-kitchen\/yorokobi-ordering-screens\.pdf" download/);
   assert.match(html, /href="https:\/\/yorokobi-kitchen-demo\.vercel\.app"/);
   assert.doesNotMatch(html, /sakura-qr-ordering/);
