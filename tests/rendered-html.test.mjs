@@ -285,21 +285,21 @@ test("renders the Yorokobi Kitchen case study with ordering screens and demo lin
   const response = await render("/projects/yorokobi-kitchen");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Yorokobi Kitchen ordering screens, slide 1 of 3/);
+  assert.match(html, /Yorokobi Kitchen ordering screens, slide 1 of 4/);
   assert.match(html, /href="\/projects\/yorokobi-kitchen\/yorokobi-ordering-screens\.pdf" download/);
   assert.match(html, /href="https:\/\/yorokobi-kitchen-demo\.vercel\.app"/);
   assert.doesNotMatch(html, /sakura-qr-ordering/);
 });
 
-test("renders the ERVEI video, pitch and standard case study in order", async () => {
+test("renders the ERVEI video, journey, pitch and standard case study in order", async () => {
   const response = await render("/projects/ervei");
   assert.equal(response.status, 200);
   const html = await response.text();
   const orderedContent = [
     'src="/projects/ervei/demonstration.mp4"',
-    'aria-label="ERVEI hackathon pitch slide viewer"',
     'class="case-hero"',
     'data-project-journey="true"',
+    'aria-label="ERVEI hackathon pitch slide viewer"',
     "What the project demonstrates",
   ];
   let previousIndex = -1;
@@ -413,7 +413,7 @@ test("renders the Jira slide viewer and presentation download", async () => {
   assert.match(html, /aria-label="Show previous slide"/);
   assert.match(html, /aria-label="Show next slide"/);
   assert.match(html, /data-slide-counter="true"/);
-  assert.ok(html.indexOf("Other projects") < html.indexOf("slide-1.png"));
+  assert.ok(html.indexOf("Other projects") < html.indexOf("slide-1.webp"));
 });
 
 test("renders an honest in-progress page for Quick-Fire Questions", async () => {
@@ -480,7 +480,7 @@ test("renders the JobTracker QA slide portfolio and living repository links", as
 
   assert.match(html, /JobTracker - QA Portfolio/);
   assert.match(html, /JobTracker QA Portfolio, slide 1 of 5/);
-  assert.match(html, /\/projects\/jobtracker-qa-portfolio\/slide-5\.png/);
+  assert.match(html, /\/projects\/jobtracker-qa-portfolio\/slide-5\.webp/);
   assert.match(html, /\/projects\/jobtracker-qa-portfolio\/JobTracker-QA-Portfolio\.pptx/);
   assert.match(html, /Bugs 02, 04 and 08/);
   assert.match(html, /Fixed and regression tested/);

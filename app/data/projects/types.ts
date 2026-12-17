@@ -68,7 +68,14 @@ export type Project = {
 
 export type ProjectMedia =
   | { kind: "video"; src: string; label: string; duration: string; poster?: string }
-  | { kind: "slides"; slides: string[]; downloadHref: string; label: string }
+  | {
+      kind: "slides";
+      slides: string[];
+      downloadHref: string;
+      label: string;
+      /** PNG used for share cards, since some platforms reject WebP previews. */
+      socialImage?: string;
+    }
   | { kind: "pdf"; src: string; coverSrc: string; pages: string[]; label: string }
   | { kind: "pending"; label: string; message: string };
 

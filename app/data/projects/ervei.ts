@@ -5,7 +5,7 @@ const demonstration = `${assetPath}/demonstration.mp4`;
 const demonstrationPoster = `${assetPath}/demonstration-poster.jpg`;
 const pitchSlides = Array.from(
   { length: 10 },
-  (_, index) => `${assetPath}/pitch/slide-${index + 1}.png`,
+  (_, index) => `${assetPath}/pitch/slide-${index + 1}.webp`,
 );
 
 export const erveiDefinition = {

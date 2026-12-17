@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   const socialImage =
     caseStudy.media.kind === "slides"
-      ? caseStudy.media.slides[0]
+      ? (caseStudy.media.socialImage ?? caseStudy.media.slides[0])
       : caseStudy.media.kind === "pdf"
         ? caseStudy.media.coverSrc
         : null;

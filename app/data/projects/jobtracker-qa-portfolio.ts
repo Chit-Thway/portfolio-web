@@ -2,7 +2,7 @@ import type { ProjectDefinition } from "./types";
 
 const qaPortfolioSlides = Array.from(
   { length: 5 },
-  (_, index) => `/projects/jobtracker-qa-portfolio/slide-${index + 1}.png`,
+  (_, index) => `/projects/jobtracker-qa-portfolio/slide-${index + 1}.webp`,
 );
 
 export const jobTrackerQaPortfolioDefinition = {
@@ -62,6 +62,7 @@ export const jobTrackerQaPortfolioDefinition = {
     media: {
       kind: "slides",
       slides: qaPortfolioSlides,
+      socialImage: "/projects/jobtracker-qa-portfolio/slide-1.png",
       downloadHref: "/projects/jobtracker-qa-portfolio/JobTracker-QA-Portfolio.pptx",
       label: "JobTracker QA Portfolio",
     },

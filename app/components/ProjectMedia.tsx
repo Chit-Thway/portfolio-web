@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
-import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import { LuChevronLeft, LuChevronRight, LuMaximize2, LuMinimize2 } from "react-icons/lu";
 import { useDialogBackdropClose } from "@/app/hooks/useDialogBackdropClose";
 import styles from "./ProjectMedia.module.css";
 
@@ -47,7 +47,37 @@ type SlideViewerProps = {
 
 export function SlideViewer({ slides, downloadHref, label, compact = false }: SlideViewerProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const touchStart = useRef<number | null>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const syncFullscreen = () => {
+      if (!document.fullscreenElement) setIsFullscreen(false);
+    };
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, []);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isFullscreen]);
+
+  const toggleFullscreen = () => {
+    if (isFullscreen) {
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      setIsFullscreen(false);
+      return;
+    }
+    setIsFullscreen(true);
+    // Browsers without the Fullscreen API (iPhone Safari) keep the fixed overlay instead.
+    void frameRef.current?.requestFullscreen?.().catch(() => {});
+  };
 
   const showPrevious = () => {
     setActiveIndex((current) => (current - 1 + slides.length) % slides.length);
@@ -70,6 +100,9 @@ export function SlideViewer({ slides, downloadHref, label, compact = false }: Sl
     } else if (event.key === "End") {
       event.preventDefault();
       setActiveIndex(slides.length - 1);
+    } else if (event.key === "Escape" && isFullscreen && !document.fullscreenElement) {
+      event.preventDefault();
+      setIsFullscreen(false);
     }
   };
 
@@ -96,7 +129,11 @@ export function SlideViewer({ slides, downloadHref, label, compact = false }: Sl
       data-slide-viewer="true"
       aria-label={`${label} slide viewer`}
     >
-      <div className={styles.slideFrame}>
+      <div
+        ref={frameRef}
+        className={`${styles.slideFrame}${isFullscreen ? ` ${styles.slideFrameFullscreen}` : ""}`}
+        data-slide-fullscreen={isFullscreen ? "true" : undefined}
+      >
         <button
           className={styles.slideStage}
           type="button"
@@ -132,6 +169,17 @@ export function SlideViewer({ slides, downloadHref, label, compact = false }: Sl
           aria-label="Show next slide"
         >
           <LuChevronRight aria-hidden="true" />
+        </button>
+        <button
+          className={styles.slideFullscreenToggle}
+          type="button"
+          onClick={toggleFullscreen}
+          onKeyDown={handleKeyDown}
+          aria-label={isFullscreen ? "Exit full screen" : "View slides full screen"}
+          aria-pressed={isFullscreen}
+          title={isFullscreen ? "Exit full screen" : "Full screen"}
+        >
+          {isFullscreen ? <LuMinimize2 aria-hidden="true" /> : <LuMaximize2 aria-hidden="true" />}
         </button>
       </div>
       <p className={styles.slideCounter} data-slide-counter="true" aria-live="polite">

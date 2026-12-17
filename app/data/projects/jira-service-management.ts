@@ -2,7 +2,7 @@ import type { ProjectDefinition } from "./types";
 
 const jiraSlides = Array.from(
   { length: 12 },
-  (_, index) => `/projects/jira-service-management/slides/slide-${index + 1}.png`,
+  (_, index) => `/projects/jira-service-management/slides/slide-${index + 1}.webp`,
 );
 
 export const jiraServiceManagementDefinition = {
@@ -55,6 +55,7 @@ export const jiraServiceManagementDefinition = {
     media: {
       kind: "slides",
       slides: jiraSlides,
+      socialImage: "/projects/jira-service-management/slides/slide-1.png",
       downloadHref: "/projects/jira-service-management/Kestrel-Ridge-JSM-Case-Study.pptx",
       label: "Kestrel Ridge IT Service Desk case study",
     },

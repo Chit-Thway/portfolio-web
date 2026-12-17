@@ -2,12 +2,12 @@ import type { ProjectDefinition } from "./types";
 
 const portfolioSlides = Array.from(
   { length: 6 },
-  (_, index) => `/projects/portfolio-v2/Portfolio-Case-Study/slide-${index + 1}.png`,
+  (_, index) => `/projects/portfolio-v2/Portfolio-Case-Study/slide-${index + 1}.webp`,
 );
 
 const portfolioDiarySlides = Array.from(
   { length: 6 },
-  (_, index) => `/projects/portfolio-v2/diary-slides/slide-${index + 1}.png`,
+  (_, index) => `/projects/portfolio-v2/diary-slides/slide-${index + 1}.webp`,
 );
 
 export const portfolioV2Definition = {
@@ -70,6 +70,7 @@ export const portfolioV2Definition = {
     media: {
       kind: "slides",
       slides: portfolioSlides,
+      socialImage: "/projects/portfolio-v2/Portfolio-Case-Study/slide-1.png",
       downloadHref: "/projects/portfolio-v2/Portfolio-Case-Study.pptx",
       label: "Portfolio website case study",
     },
