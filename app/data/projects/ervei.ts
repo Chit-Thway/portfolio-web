@@ -60,7 +60,6 @@ export const erveiDefinition = {
       duration: "30 second demonstration",
     },
     companion: {
-      placement: "after-media",
       eyebrow: "Final presentation",
       title: "The ERVEI pitch",
       introduction: "The deck covers the problem, the prototype and what we learned from industry conversations. The live presentation to the judges also included demo videos.",
@@ -73,6 +72,7 @@ export const erveiDefinition = {
     },
     actions: [
       { label: "View live demo", href: "https://greenspark-ervei-chit-thway.fly.dev/" },
+      { label: "About the challenge", href: "https://impactforge.co/greenspark-hackathon-use-case-3" },
     ],
     journey: "placeholder",
     facts: [
