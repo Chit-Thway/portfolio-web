@@ -38,7 +38,9 @@ test("rejects changed and expired admin session cookies", async () => {
   const session = await createAdminSessionCookie(request, secret, now);
   const cookie = session.header.split(";")[0];
   const [name, value] = cookie.split("=");
-  const tampered = name + "=" + value.slice(0, -1) + (value.endsWith("a") ? "b" : "a");
+  // Change the first character: the last base64url character carries padding bits,
+  // so swapping it can decode to the same bytes and make this test flaky.
+  const tampered = name + "=" + (value.startsWith("a") ? "b" : "a") + value.slice(1);
 
   assert.equal(
     await readAdminSession(
