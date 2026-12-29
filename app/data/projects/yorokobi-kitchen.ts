@@ -12,7 +12,7 @@ export const yorokobiKitchenDefinition = {
     number: "11",
     title: "Yorokobi Kitchen: QR Ordering & Venue Tech Setup",
     category: "Real client · Technical consulting and IT setup",
-    status: "Set up · Opening soon",
+    status: "Open for business",
     summary:
       "Technical consulting, IT setup and web development for a new Japanese restaurant in Perth. I advised the owner on how ordering should work, built a QR table ordering and payment site on Square, set up the venue's network and printers on site and trained staff to run it themselves.",
     contribution:
@@ -35,6 +35,7 @@ export const yorokobiKitchenDefinition = {
       "Separate food and drink printers for orders from the website and the till",
       "Square till simplified from about 270 items to 210",
       "Staff trained to manage their own Square Dashboard",
+      "Live in service, with no ordering or payment problems so far",
     ],
     links: [],
     home: {
@@ -42,10 +43,10 @@ export const yorokobiKitchenDefinition = {
       order: 2,
       label: "Real client · Perth restaurant",
       description:
-        "End-to-end technology for a new Japanese restaurant in Perth: a QR ordering and payment site built on Square, plus the network, printers and till setup behind it.",
+        "End-to-end technology for a Japanese restaurant in Perth, now open and taking orders: a QR ordering and payment site built on Square, plus the network, printers and till setup behind it.",
       contribution:
         "I advised a non-technical owner, built the site, did the cabling and printer setup on site and trained staff to run it themselves.",
-      outcome: "Set up · Opening soon",
+      outcome: "Open for business",
       size: "standard",
       media: {
         kind: "image",
@@ -58,7 +59,7 @@ export const yorokobiKitchenDefinition = {
   caseStudy: {
     eyebrow: "Real client · Perth restaurant",
     introduction:
-      "Yorokobi Kitchen is a Japanese restaurant in Mosman Park, Perth. The owner wanted guests to order and pay from their table, but nobody at the venue had a technical background. I took on the whole setup: advising on how ordering should work, building the QR ordering site, wiring the network and printers on site and training staff to run it. Everything is set up and the restaurant is getting ready to open at 594 Stirling Highway, Mosman Park, so drop in for sushi when it does.",
+      "Yorokobi Kitchen is a Japanese restaurant in Mosman Park, Perth. The owner wanted guests to order and pay from their table, but nobody at the venue had a technical background. I took on the whole setup: advising on how ordering should work, building the QR ordering site, wiring the network and printers on site and training staff to run it. The restaurant is now open at 594 Stirling Highway, Mosman Park, and guests order and pay from their tables through the QR site, so drop in for sushi.",
     media: {
       kind: "slides",
       slides: orderingScreens,
@@ -68,13 +69,13 @@ export const yorokobiKitchenDefinition = {
     },
     actions: [
       { label: "Try the demo", href: "https://yorokobi-kitchen-demo.vercel.app" },
-      { label: "Visit the restaurant", href: "https://maps.app.goo.gl/5E5YuC1vRJsmgFjq9" },
+      { label: "Visit the restaurant", href: "https://maps.app.goo.gl/xdSFoqWryrS8xMBr9" },
     ],
     facts: [
       { label: "Client", value: "Yorokobi Kitchen · Japanese restaurant" },
       { label: "Address", value: "594 Stirling Hwy, Mosman Park WA 6012" },
       { label: "Role", value: "Technical consulting, IT setup and web development" },
-      { label: "Status", value: "Set up · Opening soon" },
+      { label: "Status", value: "Open for business" },
       { label: "Menu", value: "200+ dishes synced from Square" },
       { label: "Year", value: "2026" },
       { label: "Repository", value: "Private" },
@@ -116,7 +117,7 @@ export const yorokobiKitchenDefinition = {
     },
     overview: [
       "The owner came to me with a new venue, a Square account and a long menu. Staff had been through Square's own training but found it hard to follow, and nobody on site was comfortable with technology. My job was to work out what they actually needed, explain the options in plain language and then set it up.",
-      "I built a mobile ordering site that opens from a QR code on each table. Guests browse more than 200 dishes pulled from Square, build an order and pay by card or Apple Pay. Prices are checked on the server, each payment carries an idempotency key so a double tap cannot charge twice, table links are signed and sold-out dishes cannot be ordered.",
+      "I built a mobile ordering site that opens from a QR code on each table. Guests browse more than 200 dishes pulled from Square, build an order and pay by card or Apple Pay. Prices are checked on the server, each payment carries an idempotency key so a double tap cannot charge twice, table links are signed and sold-out dishes cannot be ordered. Since the restaurant opened, guests have been ordering and paying this way with no problems so far, payments included.",
       "I did most of the venue setup in person: Wi-Fi, the EFTPOS terminal, the receipt and kitchen printers, Ethernet cabling and routing cables out of the way. The printers are split by role, one for food and one for drinks, and orders from both the till and the website now print where they should.",
       "Finally, I re-explained the system in simple words and showed staff the parts of the Square Dashboard they use day to day, such as editing items and issuing refunds. I had not used Square before offering to help, so I learned it as I went.",
     ],
@@ -143,6 +144,6 @@ export const yorokobiKitchenDefinition = {
       },
     ],
     note:
-      "The source code is private. The demo site runs in Square's test mode, so no real payments are taken and no orders reach the kitchen. The restaurant has not opened yet, so no live customer figures are shown.",
+      "The source code is private. The demo site runs in Square's test mode, so no real payments are taken and no orders reach the kitchen. The restaurant is open and the live site takes real orders, but customer figures are not shared here.",
   },
 } satisfies ProjectDefinition;
